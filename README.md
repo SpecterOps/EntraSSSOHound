@@ -1,0 +1,90 @@
+# Overview
+
+Entra ID Seamless Single Sign-On (Seamless SSO) is a feature that automatically signs users into both on-premises and cloud-based applications when they are connected to the corporate network. It works by leveraging the user’s Active Directory domain credentials without requiring them to re-enter their username and password. When a domain-joined computer communicates with Entra ID, Seamless SSO uses a Kerberos ticket from the on-premises Active Directory to authenticate the user transparently. This reduces friction for end users while still ensuring secure authentication across hybrid environments.
+
+From an administrative perspective, Seamless SSO is lightweight to deploy and does not require additional on-premises infrastructure beyond what is typically needed for Entra Connect. It can be enabled through Entra Connect with just a few configuration steps, and once active, it automatically applies to all users in the tenant. Organizations benefit from improved user experience, fewer password prompts, and stronger security, since users are less likely to resort to insecure password practices. It is especially effective in hybrid identity setups where companies maintain both on-premises and cloud resources, ensuring consistent access while reducing IT support overhead for login-related issues.
+
+It works by creating a new service account (AZUREADSSOACC) in Active Directory that represents the secure token service in Entra ID. If there are multiple AD forests, each computer account will have its own unique Kerberos decryption key. The password for the service account is synced to Entra ID, and the user will exchange a service ticket for a DesktopSingleSignOn cookie that can be used to obtain an access token for the user.
+
+# Usage
+
+Create a new virtual environment
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install requirements
+
+```
+pip install -r requirements.txt
+```
+
+Copy the .env.example file to .env
+
+```
+cp .env.example .env
+```
+
+Generate an API key for a BH user and save the values in the appropriate variables in the .env file
+
+```
+BH_URL = "PATH TO YOUR BH INSTANCE"
+TOKEN_ID = "ID OF TOKEN FROM THE PREVIOUS STEP"
+TOKEN_KEY = "KEY FROM PREVIOUS STEP"
+
+```
+
+You need to obtain a token for the registration endpoint which can be done with the following command:
+
+```
+roadtx auth -c cb1056e2-e479-49de-ae31-7812af012ed8 -r https://proxy.cloudwebappproxy.net/registerapp -u username@domain.com --tokens-stdout | jq '.accessToken'
+```
+
+Set the token in the .env file
+
+```
+MSAPPPROXY_TOKEN = "eyJY0...."
+```
+
+Set the output file to the desired filename.
+
+Option A: Run the collector with automaic upload
+
+```
+./collect.py --upload
+```
+
+Option B: Run the colletor and manually upload the file:
+
+```
+./collect.py
+```
+
+Once finished, upload the resulting JSON in the BHE admin panel
+
+To verify the collector worked, run the following query in the Cypher query panel in BloodHound:
+
+```
+MATCH p=(:Computer) - [:DesktopSSOIdentityTransform] -> (:AZUser)
+RETURN p
+```
+
+# Useful queries
+
+## Cross Domain User Auth via SSSO
+
+```
+MATCH p=(c:Computer) - [:DesktopSSOIdentityTransform] -> (:AZUser) - [:SyncedToADUser] -> (a:User)
+WHERE c.domain <> a.domain
+RETURN p
+```
+
+# References
+
+https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-sso-how-it-works
+
+https://aadinternals.com/post/on-prem_admin/
+
+https://trustedsec.com/blog/azure-ad-kerberos-tickets-pivoting-to-the-cloud

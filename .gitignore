@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Logs / env
+*.log
+.env
+
+# Build artifacts
+dist/
+build/
+out/
+
+# Language stuff
+node_modules/
+__pycache__/
+.venv/
+*.pyc
+bin/
+obj/
+*.user
+*.pdb
+
+# Exclude any output
+*.json
