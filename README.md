@@ -152,3 +152,6 @@ https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-s
 https://aadinternals.com/post/on-prem_admin/
 
 https://trustedsec.com/blog/azure-ad-kerberos-tickets-pivoting-to-the-cloud
+
+[AZUser]: https://bloodhound.specterops.io/resources/nodes/az-user
+[Computer]: https://bloodhound.specterops.io/resources/nodes/computer
