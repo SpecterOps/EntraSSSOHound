@@ -38,7 +38,7 @@ There are four requirements for SSSO edges to exist:
 
    Domains: At least one domain
 
-4. The destination node must have an onPremisesSid property set. This can be inferred with the existence of a “SyncedToADUser” edge, or we can collect and set the property.
+4. The destination node must have an onPremisesSid property set. This can be inferred with the existence of a “SyncedToADUser” edge, or we can collect and set the property. The current collector [checks for the existence of onPremId](https://github.com/SpecterOps/EntraSSSOHound/blob/84ca1aecab673e223afd1812f7d679bb7452a95d/collect.py#L45)
 
 ### !!! Important Note !!!
 
