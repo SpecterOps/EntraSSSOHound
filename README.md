@@ -27,6 +27,8 @@ The provider collector simply checks if Seamless Single Sign On is enabled by ge
 
 ## DesktopSSOIdentityTransform Edge
 
+This node represents the ability for a computer account to forge a kerberos service ticket to authenticate as the target Entra ID user.
+
 | Property        | Value      |
 | --------------- | ---------- |
 | Start node type | [Computer] |
@@ -55,9 +57,8 @@ There are four requirements for SSSO edges to exist:
 
 4. The destination node must have an onPremisesSid property set. This can be inferred with the existence of a “SyncedToADUser” edge, or we can collect and set the property. The current collector [checks for the existence of onPremId](https://github.com/SpecterOps/EntraSSSOHound/blob/84ca1aecab673e223afd1812f7d679bb7452a95d/collect.py#L45)
 
-### !!! Important Note !!!
-
-The logic for the DesktopSSOIdentityTransform edge implies that a compromised AZUREADSSOACC can compromise ANY synced user. This is correct as it doesn't matter which domain the synced user belongs to.
+> [!Note]
+> The logic for the DesktopSSOIdentityTransform edge implies that a compromised AZUREADSSOACC can compromise ANY synced user. This is correct as it doesn't matter which domain the synced user belongs to.
 
 # Usage
 
