@@ -10,7 +10,7 @@ It works by creating a new service account (AZUREADSSOACC) in Active Directory t
 
 ![alt text](image.png)
 
-## DesktopSSOIDentityTransform Edge
+## DesktopSSOIdentityTransform Edge
 
 | Property        | Value      |
 | --------------- | ---------- |
