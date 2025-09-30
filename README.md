@@ -61,9 +61,9 @@ graph LR
   n10 -->|AZContains| n3
   n10 -->|AZContains| n6
   n10 -->|AZContains| n8
-  n9 --> n3
+  n9 -->|DesktopSSOIdentityTransform| n3
   n9 -->|DesktopSSOIdentityTransform| n5
-  n9 -->|"*"| n6
+  n9 -->|DesktopSSOIdentityTransform| n6
 
 ```
 
