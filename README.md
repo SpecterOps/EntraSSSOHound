@@ -25,11 +25,46 @@ The provider collector simply checks if Seamless Single Sign On is enabled by ge
 
 ```mermaid
 graph LR
-    d1(domain) -- Contains --> u1(User)
+    d1(Domain) -- Contains --> u1(User)
     d1 -- Contains --> c1(Computer)
     u1 -- SyncedToEntraUser --> azu1(AZUser)
     azt(AZTenant) -- AZContains --> azu1
     c1 == DesktopSSOIdentityTransform ==> azu1
+```
+
+## Example Environment
+
+```mermaid
+graph LR
+  %% Nodes
+  n0["fabrikam.com<br/>(Domain)"]
+  n1["contoso.com<br/>(Domain)"]
+  n2["user1<br/>(User)"]
+  n3["user1@fabrikam.com<br/>(AZUser)"]
+  n4["user2<br/>(User)"]
+  n5["user1@fabrikam.com<br/>(AZUser)"]
+  n6["user1@contoso.com<br/>(AZUser)"]
+  n7["user1<br/>(User)"]
+  n8["clouduser@conglom.onmicrosoftonline.com<br/>(AZUser)"]
+  n9["AZUREADSSOACC<br/>(Computer)<br/>spn: HTTP/autologon.microsoftazuread-sso.com"]
+  n10["conglom.onmicrosoft.com<br/>(AZTenant)<br/>SSOEnabled=True<br/>SSOExists=True<br/>SSODomains=fabrikam.com"]
+
+  %% Edges (order preserved from input)
+  n0 -->|Contains| n2
+  n2 -->|SyncedToEntraUser| n3
+  n0 -->|Contains| n4
+  n4 -->|SyncedToEntraUser| n5
+  n1 -->|Contains| n7
+  n7 -->|SyncedToEntraUser| n6
+  n0 -->|Contains| n9
+  n10 -->|AZContains| n5
+  n10 -->|AZContains| n3
+  n10 -->|AZContains| n6
+  n10 -->|AZContains| n8
+  n9 --> n3
+  n9 -->|DesktopSSOIdentityTransform| n5
+  n9 -->|"*"| n6
+
 ```
 
 ## DesktopSSOIdentityTransform Edge
