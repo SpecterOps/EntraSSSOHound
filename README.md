@@ -23,7 +23,14 @@ The provider collector simply checks if Seamless Single Sign On is enabled by ge
 
 # Nodes and Edges
 
-![alt text](image.png)
+```mermaid
+graph LR
+    d1(domain) -- Contains --> u1(User)
+    d1 -- Contains --> c1(Computer)
+    u1 -- SyncedToEntraUser --> azu1(AZUser)
+    azt(AZTenant) -- AZContains --> azu1
+    c1 == DesktopSSOIdentityTransform ==> azu1
+```
 
 ## DesktopSSOIdentityTransform Edge
 
